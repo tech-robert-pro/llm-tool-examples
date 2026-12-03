@@ -38,20 +38,11 @@ These aren't production systems. They're proofs-of-concept that demonstrate how 
 │   ├── summarize.py
 │   ├── config.yaml               # Token limits, summarization depth
 │   └── README.md
-├── faq-generator/                # Generates FAQ drafts from support tickets
-│   ├── generate_faq.py
-│   ├── sample-tickets.json       # Sanitized example input
-│   └── README.md
-├── template-populator/           # Fills template placeholders from structured data
-│   ├── populate.py
-│   ├── template.json             # Example template schema
-│   └── README.md
-├── CHANGELOG-extractor/          # Parses changelogs into human-readable release notes
-│   ├── extract.py
-│   └── README.md
-└── experiments/
-    ├── prompt-libraries.md       # Tested prompts with iteration history
-    └── accuracy-metrics.md       # Benchmark results on sample datasets
+├── workflows/
+│   ├── ...
+│   └── audit-method.md           # Quarterly audit method: pinned prompt, versioned
+                                  # glossary, seeded sampling, deviation logging
+
 ```
 
 ---
