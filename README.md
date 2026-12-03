@@ -19,9 +19,19 @@ These aren't production systems. They're proofs-of-concept that demonstrate how 
 | :--- | :--- |
 | **Role** | Sole developer and maintainer |
 | **Duration** | Ongoing experimentation since 2023 |
-| **Scope** | 5-7 utility scripts addressing specific documentation pain points |
+| **Scope** | 2 tool proofs-of-concept + 1 production case study |
 | **Stack** | Python 3.9+, REST API integrations (OpenAI, Anthropic, or open-source LLMs) |
-| **Status** | Experimental — not production-ready |
+| **Status** | Experimental (scripts); production-tested (case study workflow) |
+
+---
+
+## Production case studies
+
+See [case-studies/terminology-audit-method.md](case-studies/terminology-audit-method.md)
+for the production-tested version of the terminology auditing workflow this
+repo explores: pinned prompts, versioned glossaries, seeded sampling, and a
+deviation log that traced a systemic template defect. Deployed quarterly;
+compliance held at 93–99% against a 90% target.
 
 ---
 
@@ -38,11 +48,9 @@ These aren't production systems. They're proofs-of-concept that demonstrate how 
 │   ├── summarize.py
 │   ├── config.yaml               # Token limits, summarization depth
 │   └── README.md
-├── workflows/
-│   ├── ...
-│   └── audit-method.md           # Quarterly audit method: pinned prompt, versioned
-                                  # glossary, seeded sampling, deviation logging
-
+└── case-studies/
+    └── terminology-audit-method.md  # Production case study: quarterly audit,
+                                      # pinned prompt, versioned glossary, seeded sampling
 ```
 
 ---
@@ -81,8 +89,17 @@ Scripts are designed so you can swap the underlying LLM (OpenAI → Anthropic �
 
 ## Outcome
 
-- Cut **template population time** for spec-heavy sections from 30 minutes to 5 minutes per document
-- No measurable impact on **accuracy rates** — all scripts require human verification before publication
+Measured in production, the terminology-audit workflow (see the case study above):
+
+- Held terminology compliance at **93–99%** across consecutive quarterly
+  audits, against a 90% target
+- Traced recurring deviations to a **systemic template defect** — fixed once,
+  eliminating the entire deviation class for future guides
+- Kept human judgment in the loop: every flagged term flows into a
+  human-owned log for severity triage and glossary feedback
+
+The proof-of-concept scripts in this repository follow the same design
+principles but are experimental.
 
 **Tradeoffs acknowledged:**
 - Automation introduces hallucination risk; output must be verified against source material
@@ -93,9 +110,9 @@ Scripts are designed so you can swap the underlying LLM (OpenAI → Anthropic �
 
 ## Notes & Limitations
 
-**Experimental status.** These scripts are not production-ready. They work well on sample data but may fail unpredictably on edge cases or malformed input. Use only for draft generation; never deploy directly to customer-facing channels without human review.
+**Experimental status.** The scripts in this repository are not production-ready. They work well on sample data but may fail unpredictably on edge cases or malformed input. Use only for draft generation; never deploy directly to customer-facing channels without human review.
 
-**LLLM API dependencies.** Most scripts assume access to commercial LLM APIs. Running locally requires downloading open-source models (Gemma 4, Mistral, etc.), which demands significant GPU resources. Cost and hardware requirements vary by model choice.
+**LLM API dependencies.** Most scripts assume access to commercial LLM APIs. Running locally requires downloading open-source models (Gemma, Mistral, etc.), which demands significant GPU resources. Cost and hardware requirements vary by model choice.
 
 **Accuracy tradeoffs.** LLMs make mistakes. A script might invent feature names, misattribute specifications, or fabricate regulatory compliance statements. Human verification is mandatory for anything customer-facing.
 
@@ -129,7 +146,7 @@ Shared for portfolio and reference purposes. Code is my original work; any third
 
 <!--
 MAINTENANCE
-Last reviewed: October 2026
+Last reviewed: December 2026
 Review cadence: Quarterly (LLM API changes frequently)
 Contact: tech.robert@protonmail.com
 -->
