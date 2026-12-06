@@ -1,37 +1,46 @@
-# LLM Tool Examples
+# LLM Workflow Case Studies
 
-> Scripts exploring LLM automation for technical writing workflows: documentation summarization, FAQ generation, and template population. Built to reduce repetitive tasks, not replace writer judgment.
+> AI-assisted workflows from production documentation operations: a
+> quarterly LLM terminology audit and a one-month legacy-guide conversion.
+> Built to remove mechanical work, not writer judgment.
 
-![Status](https://img.shields.io/badge/status-experimental-yellow)
-![Python](https://img.shields.io/badge/python-3.9+-blue)
+![Status](https://img.shields.io/badge/status-production--tested-green)
+![Domain](https://img.shields.io/badge/domain-technical%20writing-blue)
 
 ---
 
 ## Overview
 
-This repository contains experimental scripts that explore how large language models can augment—not automate—technical writing workflows. These tools target repetitive, low-judgment tasks (e.g., populating template placeholders) while leaving creative decisions, accuracy verification, and tone calibration to human writers.
+This repository documents AI-assisted workflows designed and run in
+production documentation operations — not speculative demos. Each case
+study records the method, the human-judgment gates, and the measured
+outcome, so the workflow can be evaluated and reproduced by another
+writer or team.
 
-These aren't production systems. They're proofs-of-concept that demonstrate how I approach workflow optimization when documentation bottlenecks emerge.
+The philosophy throughout: LLMs handle the mechanical 70% — scanning,
+restructuring, first-pass extraction — while accuracy, terminology, alt
+text, and publishing decisions stay with the human. Every workflow keeps
+an audit trail (pinned prompts, logs, recorded samples) so results are
+defensible after the fact.
 
 **At a glance:**
 
 | Attribute | Detail |
 | :--- | :--- |
-| **Role** | Sole developer and maintainer |
-| **Duration** | Ongoing experimentation since 2023 |
-| **Scope** | 2 tool proofs-of-concept + 1 production case study |
-| **Stack** | Python 3.9+, REST API integrations (OpenAI, Anthropic, or open-source LLMs) |
-| **Status** | Experimental (scripts); production-tested (case study workflow) |
+| **Role** | Sole designer and operator of both workflows |
+| **Methods** | Pinned-prompt LLM audits; assisted-conversion pipeline |
+| **Deployment** | Quarterly in production (terminology); one production conversion campaign (legacy guides) |
+| **Evidence** | Case studies with aggregate production numbers |
+| **Status** | Documented methods, in production use |
 
 ---
 
-## Production case studies
+## Case studies
 
-See [case-studies/terminology-audit-method.md](case-studies/terminology-audit-method.md)
-for the production-tested version of the terminology auditing workflow this
-repo explores: pinned prompts, versioned glossaries, seeded sampling, and a
-deviation log that traced a systemic template defect. Deployed quarterly;
-compliance held at 93–99% against a 90% target.
+| Case study | Result headline |
+|---|---|
+| [Terminology audit method](case-studies/terminology-audit-method.md) | Compliance held at **93–99%** across consecutive quarterly audits against a 90% target; deviation log traced one systemic template defect — fixed once, site-wide |
+| [Legacy guide conversion](case-studies/legacy-guide-conversion.md) | **108 guides converted in one month**; per-guide time **3–4 hrs → under 1**; randomized 12-page QA sample passed WCAG 2.1 AA with zero issues |
 
 ---
 
@@ -39,92 +48,81 @@ compliance held at 93–99% against a 90% target.
 
 ```
 /
-├── README.md                     # This file
+├── README.md
 └── case-studies/
-    └── terminology-audit-method.md  # Production case study: quarterly audit,
-                                      # pinned prompt, versioned glossary, seeded sampling
+    ├── terminology-audit-method.md   # Quarterly LLM audit: pinned prompts,
+    │                                 # versioned glossaries, seeded sampling
+    └── legacy-guide-conversion.md     # Assisted-conversion pipeline: stages,
+                                      # figure rules, sampled QA, redirects
 ```
 
 ---
 
 ## Background
 
-Documentation teams face recurring bottlenecks that don't require human judgment but consume significant time:
+Two production bottlenecks drove both workflows:
 
-- **Template drudgery**: Repetitive sections (warranty info, compliance statements, spec tables) get copy-pasted with minor variations.
-- **Summarization overload**: Long troubleshooting guides need executive summaries for different audiences.
+- **Terminology drift.** The same feature called three names across product
+  lines: translators charge per inconsistency, support tickets multiply.
+  Hand audits couldn't scale past a few guides per quarter.
+- **Legacy conversion cost.** Old-format guides stranded readers and
+  multiplied maintenance; converting by hand cost 3–4 hours per guide
+  across a three-figure backlog.
 
-The constraint shaping the solution was straightforward: **one writer with limited bandwidth, no engineering support for building custom tools, and strict accuracy requirements for customer-facing documentation.** Any automation had to produce draft-quality output that humans could verify, not final-quality output that required no oversight.
+The constraint shaping both solutions: **one writer, no engineering
+support, and strict accuracy requirements for customer-facing
+documentation.** Any automation had to produce draft-quality output that
+humans verify — never final output that nobody checks.
 
 ---
 
-## Approach
-
-Three principles guided development.
+## Principles
 
 **1. Augmentation over automation.**
-Scripts generate first drafts or structured suggestions; humans make final decisions. The goal is to reduce time-to-first-draft, not eliminate the drafting step.
+LLM output is a first draft. Humans decide. The goal is to move the
+writer's hour from copy-paste to judgment, not to eliminate the writer.
 
-**2. Transparency in generation.**
-Every script includes logging that captures:
-- Prompt sent to LLM
-- Response received
-- Confidence score (if applicable)
-- Timestamp and API version
+**2. Auditability by design.**
+Prompts are pinned and versioned; glossaries are pinned to a version;
+samples are drawn with a recorded seed; every flagged item flows into a
+human-owned log. Any result can be reproduced and explained after the
+fact — essential when output influences customer-facing content.
 
-This audit trail matters when debugging inaccuracies or explaining output to stakeholders. The cost: more verbose code and larger log files.
-
-**3. Modular, swap-in architecture.**
-Scripts are designed so you can swap the underlying LLM (OpenAI → Anthropic → local model) without rewriting the pipeline. Configuration lives in YAML files; business logic stays separate from API calls. The cost: additional abstraction layers that add complexity for simple use cases.
-
----
-
-## Outcome
-
-Measured in production, the terminology-audit workflow (see the case study above):
-
-- Held terminology compliance at **93–99%** across consecutive quarterly
-  audits, against a 90% target
-- Traced recurring deviations to a **systemic template defect** — fixed once,
-  eliminating the entire deviation class for future guides
-- Kept human judgment in the loop: every flagged term flows into a
-  human-owned log for severity triage and glossary feedback
-
-The proof-of-concept scripts in this repository follow the same design
-principles but are experimental.
-
-**Tradeoffs acknowledged:**
-- Automation introduces hallucination risk; output must be verified against source material
-- LLM API costs accumulate with high-volume use; cost-benefit analysis required per use case
-- Maintenance burden increases as LLM APIs evolve; scripts need regular updates to stay compatible
+**3. Honest verification at sustainable scale.**
+Full-population checks are rarely feasible for a solo writer. Both
+workflows verify by structured sampling with recorded methods — a
+12-page random sample standing behind the conversion claim, seeded
+quarterly samples behind the audit numbers — rather than either
+pretending to check everything or checking nothing.
 
 ---
 
 ## Notes & Limitations
 
-**Experimental status.** The scripts in this repository are not production-ready. They work well on sample data but may fail unpredictably on edge cases or malformed input. Use only for draft generation; never deploy directly to customer-facing channels without human review.
+**Methods, not shipped code.** The production tooling behind these
+workflows runs inside employer infrastructure and isn't published here;
+the case studies document the methods precisely enough to evaluate and
+adapt. On request in an interview, the design decisions behind each
+stage can be discussed in detail.
 
-**LLM API dependencies.** Most scripts assume access to commercial LLM APIs. Running locally requires downloading open-source models (Gemma, Mistral, etc.), which demands significant GPU resources. Cost and hardware requirements vary by model choice.
+**LLM-dependency caveat.** Assisted workflows inherit LLM failure modes:
+hallucinated terms in audit output, mangled structure in extraction.
+Both are mitigated the same way — nothing publishes without human
+review, and logs make failures findable.
 
-**Accuracy tradeoffs.** LLMs make mistakes. A script might invent feature names, misattribute specifications, or fabricate regulatory compliance statements. Human verification is mandatory for anything customer-facing.
-
-**No proprietary integrations.** Scripts use generic API patterns; they don't connect to internal systems (ticketing, CMS, translation memories) unless you add those connectors yourself.
+**Sampling is a bet.** A 12-page sample of 108 rebuilt pages means 96
+pages carry sample-level, not page-level, assurance. The method records
+that honestly rather than claiming blanket verification.
 
 ---
 
 ## Related Projects
 
 - [Portfolio and case study](https://tech-robert-pro.github.io)
-- [Hardware manual samples](https://github.com/tech-robert-pro/hardware-manual-samples)
 - [Documentation wiki](https://github.com/tech-robert-pro/wiki-project)
 - [Terminology management](https://github.com/tech-robert-pro/terminology-management)
+- [Hardware manual samples](https://github.com/tech-robert-pro/hardware-manual-samples)
 - [Documentation templates](https://github.com/tech-robert-pro/documentation-templates)
-
----
-
-## Contributing
-
-These scripts are not intended for external contribution. If you'd like to discuss ideas or report bugs, please open an issue rather than submitting pull requests.
 
 ---
 
@@ -132,13 +130,5 @@ These scripts are not intended for external contribution. If you'd like to discu
 
 © 2026 Robert. All rights reserved.
 
-Shared for portfolio and reference purposes. Code is my original work; any third-party libraries used are subject to their respective licenses. Not licensed for commercial redistribution.
-
----
-
-<!--
-MAINTENANCE
-Last reviewed: December 2026
-Review cadence: Quarterly (LLM API changes frequently)
-Contact: tech.robert@protonmail.com
--->
+Shared for portfolio and reference purposes. Workflow documentation is my
+original work. Not licensed for commercial redistribution.
