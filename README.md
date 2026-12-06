@@ -40,14 +40,6 @@ compliance held at 93–99% against a 90% target.
 ```
 /
 ├── README.md                     # This file
-├── chatbot-integration/          # Simple Q&A bot for internal knowledge bases
-│   ├── main.py
-│   ├── requirements.txt
-│   └── README.md                 # Setup and usage instructions
-├── doc-summarizer/               # Auto-summarizes long technical documents
-│   ├── summarize.py
-│   ├── config.yaml               # Token limits, summarization depth
-│   └── README.md
 └── case-studies/
     └── terminology-audit-method.md  # Production case study: quarterly audit,
                                       # pinned prompt, versioned glossary, seeded sampling
